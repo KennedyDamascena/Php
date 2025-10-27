@@ -54,26 +54,7 @@
 
 
         <button>Cadastrar
-            <?php
-                $cpf = $_POST['tCPF'];
-                $nome = $_POST['tNome'];
-                $telefone = $_POST['tTelefone'];
-                $rua = $_POST['tRua'];
-                $numero = $_POST['tNumero'];
-                $complemento =$_POST['tComplemento'];
-                $cep = $_POST['tCEP'];
-                $bairro = $_POST['tBairro'];
-                $cidade = $_POST['tCidade'];
-                $estado = $_POST['tEstado'];
-                $pais = $_POST['tPais'];
-
-                $endereco =new Endereco(1,$rua, $numero, $complemento, $cep, $bairro, $cidade, $estado, $pais);
-                //Criando o Objeto Pessoa
-                $pessoa = new Pessoa($cpf,$nome,$telefone,$endereco);
-                echo $pessoa->imprimir();
-
-
-            ?>
+            
 
         </button>
         
