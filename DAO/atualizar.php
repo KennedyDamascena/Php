@@ -16,7 +16,7 @@
                 mysqli_close($conn);
 
                 if($result){
-                    echo "Atualizado com Sucesso";
+                    return "Atualizado com Sucesso!";
                 }//Fim do If
 
             }catch(Exception $erro){

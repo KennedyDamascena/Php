@@ -13,10 +13,11 @@
 
                 mysqli_close($conn);
                 if($result){
-                    echo "excluido com sucesso!";
+                    return "Excluido com sucesso!";
                 }
-            }catch(Exception $erro)
-            {echo "<br><br>Algo deu Errado!<br><br>$erro";}
+            }catch(Exception $erro){
+                echo "<br><br>Algo deu Errado!<br><br> $erro";
+            }
         }//Fim do excluir Cliente
     }//fim da Classe
 

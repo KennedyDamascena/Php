@@ -6,7 +6,6 @@
             try{
                 $conn = mysqli_connect('localhost','root','','lojaAllan');
                 if($conn){
-                echo "<br>Conectado com Sucesso!";
                 return $conn;
                 }
                 echo "Algo deu Errado";

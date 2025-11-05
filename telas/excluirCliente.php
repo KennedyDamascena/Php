@@ -7,6 +7,7 @@
 
     $conexao =new conexao();
     $excluir = new excluir();
+    $resultado = "";
 
 
 ?>
@@ -30,9 +31,17 @@
         <br><br>    
         <button type="submit" class="btn btn-primary">Excluir
             <?php 
-            $excluir->excluirCliente($conexao, $_POST['cpf']); 
+                if(isset($_POST['cpf']) != ""){
+                $resultado = $excluir->excluirCliente($conexao, $_POST['cpf']);
+                } 
             ?>
         </button>
-    </form>
+    </form> 
+    <div class="mb-3">
+        <?php
+            echo $resultado;
+        ?>
+    </div>
+    <button class="btn btn-primary"><a href ="index.php" style="color:#fff;text-decoration:none;">Voltar</a>
 </body>
 </html>

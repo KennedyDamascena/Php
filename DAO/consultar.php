@@ -4,7 +4,7 @@
     use Projeto\DAO\Conexao;
 
     class Consultar{
-        function  consultarEndereco(conexao $conexao )
+        function consultarEndereco(conexao $conexao )
         {
             try{
                 $conn = $conexao->conectar();
@@ -23,11 +23,13 @@
             try{
                 $conn = $conexao->conectar();
                 $sql = "Select * from cliente c inner join endereco E on c.codigoEndereco = e.codigo and cpf ='$cpf'";
-                $result = mysqli_query($conn,$sql);
+                $flag = false;
+                $result = mysqli_query($conn, $sql);
 
                 while($dado = mysqli_fetch_Array($result)){
                     if($dado ['cpf']== $cpf){
-                        echo 
+                        $flag = true;
+                        return
                         "<br>CPF: ".$dado['cpf'].
                         "<br>Nome: ".$dado['nome'].
                         "<br>Telefone: ".$dado['telefone'].
@@ -40,9 +42,10 @@
                         "<br>Estado: ".$dado['estado'].
                         "<br>Pais: ".$dado['pais'].
                         "<br>CEP: ".$dado['cep'];
-                        return;//encerrar o processo
+                        
                     }//Fim do if
                 }//Fim do while
+                return $flag;
             }catch(Exception $erro){
                 echo "algo deu errado".$erro;
             }//fim do catch

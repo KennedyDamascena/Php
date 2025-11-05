@@ -7,6 +7,7 @@
     //Instanciar as variáveis
     $conexao   = new Conexao();
     $atualizar = new Atualizar();
+    $resultado = "";
 
 ?>
 
@@ -45,9 +46,20 @@
         </div>
         <button type="submit" class="btn btn-primary">Atualizar
             <?php 
-            $atualizar->AtualizarCliente($conexao, $_POST['campos'],$_POST['novoDado'],$_POST['cpf']); 
+            if(isset($_POST['cpf']) != ""){
+                $resultado = $atualizar->AtualizarCliente($conexao, $_POST['campos'],$_POST['novoDado'],$_POST['cpf']);
+            }
             ?>
         </button>
     </form>
+    <div class="mb-3">
+        <?php
+            echo $resultado;
+        ?>
+    </div>
+    
+    <button class="btn btn-primary">
+        <a href ="index.php" style="color:#fff;text-decoration:none;">Voltar</a>
+    </button>
 </body>
 </html>

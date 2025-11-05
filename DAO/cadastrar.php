@@ -13,11 +13,7 @@
             $sql = "insert into endereco(codigo, logradouro, numero, complemento, bairro, cep, cidade, estado, pais) values ('','$logradouro','$numero','$complemento','$bairro','$cep','$cidade','$estado','$pais')";
             $result = mysqli_query($conn, $sql);
 
-            mysqli_close($conn);
-            if($result){
-            echo "<br> Inserido com sucesso!";
-            }
-            return "<br>NÂO INSERIDO";
+            mysqli_close($conn);            
 
             }catch(Exception $erro){
             return "<br><br>Algo deu errado <br><br>$erro";
@@ -40,6 +36,9 @@
                         '$codigoEndereco')";
                 $result = mysqli_query($conn,$sql);
                 mysqli_close($conn);
+                if($result){
+                    return true;
+                }
             }catch(Exception $erro){
                 return "<br><br>Algo deu errado <br><br> $erro";
             }//fim do try...catch
